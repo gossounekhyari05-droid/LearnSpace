@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risorse - LearnSpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <!-- Barra laterale -->
+    <aside class="sidebar">
+
+        <h2>🎓 LearnSpace</h2>
+
+        <p class="sidebar-slogan">Dai ordine alle idee, spazio ai tuoi obiettivi.</p>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="todo.html">☑️ To-do list</a></li>
+                <li><a href="materie.html">📚 Materie</a></li>
+                <li><a href="risorse.html" class="active">📖 Risorse</a></li>
+                <li><a href="benessere.html">♡ Benessere</a></li>
+                <li><a href="settings.html">⚙️ Impostazioni</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <!-- Area principale -->
+    <main class="main-content">
+
+        <div class="notifications-container">
+
+            <button
+                type="button"
+                class="notification-bell"
+                id="notification-bell"
+                aria-label="Apri notifiche"
+                aria-expanded="false"
+            >
+                🔔
+                <span
+                    class="notification-count"
+                    id="notification-count"
+                    hidden
+                >0</span>
+            </button>
+
+            <div class="notifications-panel" id="notification-panel">
+
+                <div class="notifications-header">
+                    <h2>🔔 Notifiche</h2>
+
+                    <button
+                        type="button"
+                        class="mark-all-read"
+                        id="mark-all-read"
+                    >
+                        Segna tutte come lette
+                    </button>
+                </div>
+
+                <div
+                    class="notification-list"
+                    id="notification-list"
+                >
+                    <p class="notifications-empty">Caricamento...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <header class="welcome">
+            <h1>Risorse per imparare</h1>
+            <p>Scopri nuovi metodi e migliora il tuo modo di studiare.</p>
+        </header>
+
+        <!-- Sezione risorse -->
+        <section class="resources-page">
+
+            <!-- Metodi di studio -->
+            <div class="panel" style="margin-bottom: 20px;">
+
+                <h2>🧠 Metodi di studio</h2>
+
+                <div class="resources-list">
+
+                    <p>
+                        Studiare per tante ore e sottolineare tutto il testo non è sempre efficace, e soprattutto studiare senza un metodo non aiuta a fissare le informazioni in memoria. Per ottimizzare il tempo e migliorare i risultati, la ricerca cognitiva ha individuato alcuni metodi di studio interessanti da conoscere.
+                    </p>
+
+                    <div class="study-methods-grid">
+
+                        <article class="study-method-card">
+                            <h3>ACTIVE RECALL</h3>
+                            <p>L'Active Recall consiste nel cercare di recuperare informazioni dalla memoria senza guardare il libro o gli appunti. Quindi non ci si basa sul recupero passivo delle informazioni attraverso la rilettura.</p>
+                            <p>L'idea è di leggere un paragrafo e ripetere ad alta voce o scrivere le informazioni che sono rimaste in memoria. Aiuta molto anche utilizzare strumenti esterni come le flashcard, con domande a cui rispondere relative al contenuto da studiare.</p>
+                        </article>
+
+                        <article class="study-method-card">
+                            <h3>METODO FEYNMAN</h3>
+                            <p>Questo metodo, associato al fisico premio Nobel Richard Feynman, si basa sul principio che se non sai spiegare un concetto in modo semplice, probabilmente non l'hai capito abbastanza bene.</p>
+                            <p>Basta scegliere un argomento, leggere il testo e provare a ripeterlo spiegandolo con un linguaggio semplice. In questo modo sarà più facile individuare eventuali lacune e procedere a colmarle. Piano piano le lacune diventeranno sempre meno!</p>
+                        </article>
+
+                        <article class="study-method-card">
+                            <h3>SPACED REPETITION</h3>
+                            <p>La Spaced Repetition sfrutta il principio della "curva dell'oblio" di Ebbinghaus, secondo cui tendiamo a dimenticare le nuove informazioni se non le ripassiamo. Questo metodo prevede di rivedere e ripassare gli argomenti a intervalli di tempo progressivamente più lunghi.</p>
+                            <p>L'idea è, per esempio, di ripassare un nuovo argomento il giorno stesso, poi ad esempio dopo 3 giorni, 7, 14 e anche dopo un mese. Funziona perché ogni volta che recuperiamo un'informazione dalla memoria, contribuiamo a rafforzare il ricordo, rendendolo più stabile e duraturo.</p>
+                        </article>
+
+                        <article class="study-method-card">
+                            <h3>METODO DELLE MAPPE CONCETTUALI</h3>
+                            <p>Le mappe concettuali ormai sono un classico quando si parla di studiare in modo "intelligente". Sono rappresentazioni grafiche che aiutano a visualizzare le relazioni logiche tra diversi argomenti, favorendo una visione più globale. Anche in ambito universitario le mappe, soprattutto per le materie più discorsive, sono utili per mostrare una visione più generale del capitolo o dell'argomento trattato.</p>
+                        </article>
+
+                        <article class="study-method-card">
+                            <h3>TECNICA DEL POMODORO</h3>
+                            <p>A differenza delle tecniche precedenti, che riguardano come elaborare le informazioni, la Tecnica del Pomodoro serve a gestire il tempo e mantenere alta la concentrazione, evitando il sovraccarico mentale.</p>
+                            <p>L'idea è semplice: basta scegliere un compito da svolgere, impostare un timer da 25 minuti e lavorare senza distrazioni. Successivamente, si procede con una pausa di 5 minuti. Dopo 4 sessioni di studio ci si può concedere uno stacco o comunque una pausa più lunga.</p>
+                        </article>
+
+                        <article class="study-method-card">
+                            <h3>PALAZZO DELLA MEMORIA</h3>
+                            <p>Questa è una tecnica molto interessante. Sfrutta la capacità del cervello umano di ricordare gli spazi fisici. L'idea è quella di immaginare un luogo che conosci bene (ad esempio la tua casa) e stabilire un percorso attraverso le stanze. Associa ogni concetto o parola chiave che devi ricordare a un oggetto specifico lungo quel percorso.</p>
+                            <p>Diciamo che non è un metodo pensato per comprendere concetti complessi, ma è particolarmente utile per memorizzare liste lunghe, dati, discorsi a memoria o sequenze precise (ad esempio articoli di diritto).</p>
+                        </article>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Come scegliere il metodo -->
+            <div class="panel" style="margin-bottom: 20px;">
+                <h2>🎯 Come scegliere il metodo di studio?</h2>
+                <p>
+                    Non esiste un metodo di studio valido per tutti: la scelta dipende dal tipo di argomento, dalle proprie abitudini e dagli obiettivi da raggiungere. Per esempio, l'Active Recall e la Spaced Repetition sono particolarmente utili per memorizzare informazioni e consolidare ciò che si è imparato, mentre le mappe concettuali aiutano a organizzare gli argomenti e a visualizzare i collegamenti tra i concetti. Il metodo Feynman è utile per verificare se si è davvero compreso un argomento, mentre la Tecnica del Pomodoro può aiutare a gestire meglio il tempo e la concentrazione. Il consiglio è sperimentare diverse strategie e capire quali funzionano meglio in base alle proprie esigenze.
+                </p>
+            </div>
+
+            <!-- Ulteriori strumenti -->
+            <div class="panel">
+                <h2>🧰 Ulteriori strumenti per studiare</h2>
+                <p>
+                    Oltre ai metodi di studio, esistono diversi strumenti che possono rendere l'apprendimento più semplice e organizzato. Le flashcard, per esempio, permettono di esercitarsi con domande e risposte, favorendo il recupero attivo delle informazioni. Le mappe concettuali aiutano a riassumere gli argomenti e a mettere in evidenza i collegamenti tra le idee. Le agende e le applicazioni per organizzare le attività consentono invece di pianificare le sessioni di studio, tenere traccia delle scadenze e suddividere il lavoro in obiettivi più piccoli. Anche video, podcast e risorse online possono essere utili per approfondire un argomento e affrontarlo da prospettive diverse.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="notifications.js"></script>
+</body>
+</html>

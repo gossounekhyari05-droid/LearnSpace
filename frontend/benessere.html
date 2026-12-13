@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benessere - LearnSpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+    <!-- Barra laterale -->
+    <aside class="sidebar">
+
+        <h2>🎓 LearnSpace</h2>
+
+        <p class="sidebar-slogan">Dai ordine alle idee, spazio ai tuoi obiettivi.</p>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="todo.html">☑️ To-do list</a></li>
+                <li><a href="materie.html">📚 Materie</a></li>
+                <li><a href="risorse.html">📖 Risorse</a></li>
+                <li><a href="benessere.html" class="active">♡ Benessere</a></li>
+                <li><a href="settings.html">⚙️ Impostazioni</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <!-- Area principale -->
+    <main class="main-content">
+
+        <div class="notifications-container">
+
+            <button
+                type="button"
+                class="notification-bell"
+                id="notification-bell"
+                aria-label="Apri notifiche"
+                aria-expanded="false"
+            >
+                🔔
+                <span
+                    class="notification-count"
+                    id="notification-count"
+                    hidden
+                >0</span>
+            </button>
+
+            <div class="notifications-panel" id="notification-panel">
+
+                <div class="notifications-header">
+                    <h2>🔔 Notifiche</h2>
+
+                    <button
+                        type="button"
+                        class="mark-all-read"
+                        id="mark-all-read"
+                    >
+                        Segna tutte come lette
+                    </button>
+                </div>
+
+                <div
+                    class="notification-list"
+                    id="notification-list"
+                >
+                    <p class="notifications-empty">Caricamento...</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <header class="welcome">
+            <h1>Il tuo benessere</h1>
+            <p>Prenditi un momento per te.</p>
+        </header>
+
+        <section class="wellbeing-page">
+
+            <!-- Pensiero del giorno -->
+            <div class="panel" style="margin-bottom: 20px;">
+                <h2>🌷 Un pensiero per te</h2>
+                <p id="pensiero-testo"></p>
+                <p id="pensiero-autore"></p>
+            </div>
+
+            <!-- Tracker giornalieri -->
+            <div class="panel wellbeing-trackers" style="margin-bottom: 20px;">
+
+                <h2>🌿 Il tuo benessere oggi</h2>
+
+                <!-- Sonno -->
+                <div class="wellbeing-card">
+                    <h3>🌙 Sonno</h3>
+                    <label for="sleep-hours">Quante ore hai dormito?</label>
+                    <input
+                        type="number"
+                        id="sleep-hours"
+                        min="0"
+                        max="24"
+                        step="0.5"
+                        placeholder="Es. 8"
+                    >
+                </div>
+
+                <!-- Umore -->
+                <div class="wellbeing-card">
+                    <h3>😊 Come ti senti oggi?</h3>
+
+                    <div class="mood-options">
+                        <button type="button" data-mood="1">😞</button>
+                        <button type="button" data-mood="2">😕</button>
+                        <button type="button" data-mood="3">😐</button>
+                        <button type="button" data-mood="4">🙂</button>
+                        <button type="button" data-mood="5">😄</button>
+                    </div>
+                </div>
+
+                <!-- Attività fisica -->
+                <div class="wellbeing-card">
+                    <h3>🏃 Attività fisica</h3>
+                    <p>Hai fatto attività fisica oggi?</p>
+
+                    <label>
+                        <input type="radio" name="physical-activity" value="si">
+                        Sì
+                    </label>
+
+                    <label>
+                        <input type="radio" name="physical-activity" value="no">
+                        No
+                    </label>
+                </div>
+
+                <!-- Abitudini -->
+                <div class="wellbeing-card">
+                    <h3>✨ Le mie abitudini</h3>
+
+                    <label>
+                        <input type="checkbox" name="habit" value="acqua">
+                        Bere abbastanza acqua
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="habit" value="pause">
+                        Fare delle pause
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="habit" value="tempo-libero">
+                        Dedicare del tempo a se stessi
+                    </label>
+                </div>
+
+                <!-- Riepilogo giornaliero -->
+                <div class="wellbeing-summary">
+                    <h3>🌷 Riepilogo di oggi</h3>
+                    <p id="wellbeing-summary-text">
+                        Completa i tracker per vedere il tuo riepilogo.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Prenditi cura di te -->
+            <div class="panel" style="margin-bottom: 20px;">
+                <h2>🌿 Prenditi cura di te</h2>
+                <div class="self-care">
+
+    <h3>L'equilibrio perfetto: come costruire uno stile di vita sano da studente</h3>
+
+    <p>
+        La vita di uno studente è caratterizzata da esami o verifiche, scadenze,
+        giornate intense e notti trascorse sui libri. In questo ritmo frenetico
+        è facile mettere in secondo piano il proprio benessere, pensando che
+        per ottenere buoni risultati sia necessario sacrificare il riposo
+        e il tempo libero.
+    </p>
+
+    <p>
+        In realtà, uno stile di vita equilibrato non significa essere sempre
+        produttivi o seguire una routine perfetta. Significa trovare un ritmo
+        sostenibile, che permetta di studiare senza trascurare la salute
+        fisica e mentale, le relazioni e i propri interessi.
+    </p>
+
+    <p>
+        Ecco alcuni aspetti fondamentali da cui partire per costruire
+        una routine più equilibrata.
+    </p>
+
+    <h3>1. Il sonno come alleato dell'apprendimento</h3>
+
+    <p>
+        Dormire non è una perdita di tempo: il sonno svolge un ruolo importante
+        nell'apprendimento e nella memoria. Durante il riposo, infatti,
+        il cervello rielabora e consolida le informazioni acquisite durante
+        la giornata.
+    </p>
+
+    <p>
+        <strong>Regolarità:</strong> cercare di andare a dormire e svegliarsi
+        più o meno alla stessa ora aiuta a mantenere un ritmo sonno-veglia
+        regolare.
+    </p>
+
+    <p>
+        <strong>Prepararsi al riposo:</strong> ridurre l'utilizzo di schermi
+        prima di andare a dormire può favorire il rilassamento e rendere
+        più semplice addormentarsi.
+    </p>
+
+    <h3>2. Alimentazione e idratazione: energia per la mente</h3>
+
+    <p>
+        Un'alimentazione varia ed equilibrata contribuisce al benessere
+        generale e aiuta a mantenere l'energia durante la giornata.
+        Saltare i pasti o mangiare in modo poco regolare può influire
+        negativamente sulla concentrazione.
+    </p>
+
+    <p>
+        <strong>Pasti equilibrati:</strong> alternare carboidrati, proteine,
+        frutta, verdura e grassi sani permette di fornire al corpo
+        i nutrienti di cui ha bisogno.
+    </p>
+
+    <p>
+        <strong>Organizzazione:</strong> preparare in anticipo alcuni pasti
+        può essere utile per gestire meglio il tempo nelle giornate
+        particolarmente impegnative.
+    </p>
+
+    <p>
+        <strong>Idratazione:</strong> bere acqua regolarmente durante
+        la giornata è un'abitudine semplice, ma importante. Tenere
+        una borraccia vicino alla propria postazione di studio
+        può aiutare a ricordarsene.
+    </p>
+
+    <h3>3. Movimento e tempo per sé</h3>
+
+    <p>
+        Trascorrere molte ore seduti può rendere le giornate più pesanti.
+        Inserire un po' di movimento nella propria routine aiuta a
+        interrompere la sedentarietà e può contribuire a migliorare
+        l'umore.
+    </p>
+
+    <p>
+        <strong>Costanza, non intensità:</strong> non è necessario dedicare
+        molte ore all'allenamento. Una passeggiata, un giro in bicicletta,
+        una sessione di yoga o uno sport che piace possono essere
+        ottimi modi per mantenersi attivi.
+    </p>
+
+    <p>
+        <strong>Coltivare i propri interessi:</strong> leggere per piacere,
+        disegnare o dedicarsi a un hobby permette
+        di ritagliarsi momenti lontani dallo studio.
+        La propria identità, infatti, non coincide soltanto con gli
+        esami e i risultati ottenuti.
+    </p>
+
+    <h3>4. Socialità e ambiente di studio</h3>
+
+    <p>
+        Le relazioni sociali sono una parte importante del benessere.
+        Condividere esperienze e difficoltà con altre persone può aiutare
+        ad affrontare con maggiore serenità il percorso universitario o scolastico.
+    </p>
+
+    <p>
+        <strong>Studiare in compagnia:</strong> frequentare biblioteche
+        e aule studio può favorire la concentrazione e creare occasioni
+        di confronto con altri studenti.
+    </p>
+
+    <p>
+        <strong>Coltivare le relazioni:</strong> dedicare del tempo
+        agli amici e alle persone care, senza parlare sempre di studio,
+        aiuta a mantenere un buon equilibrio tra università/scuola
+        e vita personale.
+    </p>
+
+    <h3>5. Imparare a rispettare i propri ritmi</h3>
+
+    <p>
+        Non esiste una routine perfetta valida per tutti. Ci saranno
+        periodi in cui studiare richiederà più tempo
+        ed energie e altri in cui sarà possibile dedicarsi maggiormente
+        al riposo e alle proprie passioni.
+    </p>
+
+    <p>
+        L'importante è imparare ad ascoltare le proprie esigenze,
+        riconoscere i propri limiti e non sentirsi in colpa quando
+        è necessario fermarsi.
+    </p>
+
+    <p>
+        <strong>Il vero obiettivo non è essere sempre produttivi,
+        ma costruire uno stile di vita sostenibile, in cui lo studio
+        e il benessere possano convivere.</strong>
+    </p>
+
+</div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="pensiero.js"></script>
+<script src="notifications.js"></script>
+<script src="benessere.js"></script>
+</body>
+</html>

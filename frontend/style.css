@@ -1,0 +1,1401 @@
+
+/* Palette colori LearnSpace */
+:root {
+    --lilla: #DCC9F2;
+    --viola: #7952A5;
+    --blu: #4267A9;
+    --azzurrino: #B9DDF2;
+    --bianco: #FFFFFF;
+    --sidebar: #19172F;
+    --testo: #17172A;
+}
+
+/* Stile generale della pagina */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F8F8FC;
+    color: var(--testo);
+}
+
+/* Contenitore principale */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Barra laterale */
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background-color: var(--sidebar);
+    color: var(--bianco);
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Titolo della sidebar */
+.sidebar h2 {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+/* Saluto */
+.sidebar p {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* Lista del menu */
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* Singole voci */
+.sidebar li {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Effetto quando passi il mouse */
+.sidebar li:hover {
+    background-color: #39345F;
+    color: var(--bianco);
+}
+
+/* Area principale */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: #17152F;
+
+    background-image:
+        radial-gradient(ellipse at 20% 30%, rgba(115, 65, 190, 0.75), transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(45, 85, 180, 0.75), transparent 50%),
+        radial-gradient(ellipse at 60% 20%, rgba(190, 65, 170, 0.55), transparent 45%),
+        linear-gradient(
+            125deg,
+            transparent 25%,
+            rgba(130, 90, 210, 0.35) 40%,
+            transparent 55%,
+            rgba(55, 100, 200, 0.4) 70%,
+            transparent 85%
+        );
+
+    background-size: 180% 180%, 200% 200%, 180% 180%, 250% 250%;
+
+    animation: sfondoMovimento 5s ease-in-out infinite alternate;
+}
+
+/* Scie luminose */
+.main-content::before,
+.main-content::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 50%;
+}
+
+/* Grandi archi viola e blu */
+.main-content::before {
+    background:
+        radial-gradient(
+            ellipse 70% 35% at 30% 40%,
+            transparent 48%,
+            rgba(170, 115, 255, 0.85) 49%,
+            rgba(120, 75, 210, 0.5) 50%,
+            transparent 53%
+        ),
+        radial-gradient(
+            ellipse 65% 30% at 75% 65%,
+            transparent 47%,
+            rgba(85, 145, 255, 0.8) 49%,
+            transparent 53%
+        );
+
+    filter: blur(9px);
+    animation: scieViola 7s ease-in-out infinite alternate;
+}
+
+/* Scie fucsia */
+.main-content::after {
+    background:
+        radial-gradient(
+            ellipse 75% 25% at 65% 35%,
+            transparent 47%,
+            rgba(235, 105, 220, 0.8) 49%,
+            transparent 53%
+        );
+
+    filter: blur(12px);
+    animation: scieFucsia 5s ease-in-out infinite alternate;
+}
+
+/* Animazione dello sfondo */
+@keyframes sfondoMovimento {
+    0% {
+        background-position: 0% 20%, 100% 80%, 50% 0%, 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 80%, 0% 20%, 100% 50%, 100% 0%;
+    }
+
+    100% {
+        background-position: 30% 100%, 70% 0%, 0% 80%, 20% 100%;
+    }
+}
+
+/* Movimento delle scie viola e blu */
+@keyframes scieViola {
+    from {
+        transform: rotate(-12deg) translate(-3%, -2%);
+    }
+
+    to {
+        transform: rotate(12deg) translate(3%, 2%);
+    }
+}
+
+/* Movimento delle scie fucsia */
+@keyframes scieFucsia {
+    from {
+        transform: rotate(10deg) translate(3%, 2%);
+    }
+
+    to {
+        transform: rotate(-10deg) translate(-3%, -2%);
+    }
+}
+
+/* Intestazione della Home */
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    color: var(--bianco);
+    font-size: 28px;
+}
+
+.welcome p {
+    color: #E5E2F0;
+    font-size: 16px;
+}
+
+/* Schede riepilogative */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: rgba(248, 246, 255, 0.95);
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(10, 8, 35, 0.15);
+}
+
+.card h3 {
+    color: #30234F;
+    font-size: 17px;
+}
+
+.card p {
+    color: #343044;
+    font-size: 14px;
+}
+
+/* Riquadri centrali */
+.main-panels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Stile dei pannelli */
+.panel {
+    background-color: rgba(248, 246, 255, 0.95);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(10, 8, 35, 0.15);
+}
+
+.panel h2 {
+    color: #30234F;
+    font-size: 20px;
+}
+
+.panel p {
+    color: #343044;
+    font-size: 14px;
+}
+
+/* Sezione inferiore */
+.bottom-panels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Accessi rapidi */
+.quick-access {
+    margin-bottom: 30px;
+}
+
+.quick-access h2 {
+    color: var(--bianco);
+    font-size: 20px;
+}
+
+.quick-links {
+    display: flex;
+    gap: 15px;
+}
+
+.quick-links a {
+    background-color: rgba(248, 246, 255, 0.95);
+    color: #30234F;
+    padding: 15px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.quick-links a:hover {
+    background-color: #7952A5;
+    color: var(--bianco);
+}
+
+/* Numeri nei riquadri riepilogativi */
+.card-number {
+    font-size: 28px !important;
+    font-weight: bold;
+    color: var(--viola) !important;
+}
+
+/* Scritta Keep up */
+.keep-up {
+    font-size: 25px !important;
+    font-weight: bold;
+    color: var(--viola) !important;
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* Cerchio dei progressi */
+.progress-circle {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    margin: 15px auto;
+}
+
+.progress-circle svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-circle circle {
+    fill: none;
+    stroke-width: 9;
+}
+
+.progress-background {
+    stroke: #DED8E9;
+}
+
+.progress-value {
+    stroke: var(--viola);
+    stroke-linecap: round;
+    stroke-dasharray: 105.6 264;
+}
+
+.progress-circle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: bold;
+    color: #30234F;
+}
+
+/* Intestazione dei pannelli */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-header a {
+    color: var(--viola);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Intestazione calendario */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.calendar-header h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.calendar-header span {
+    color: var(--viola);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Griglia calendario */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+    align-items: center;
+}
+
+.calendar-grid div {
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.calendar-grid .weekday {
+    font-weight: bold;
+    color: #7952A5;
+}
+
+.calendar-grid .selected-day {
+    background-color: var(--viola);
+    color: white;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Anteprima To-do list */
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.todo-list label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #343044;
+    cursor: pointer;
+}
+
+.todo-list input {
+    accent-color: var(--viola);
+    width: 17px;
+    height: 17px;
+}
+
+
+/* SCHERMATA CALENDARIO */
+
+/* Disposizione calendario e modulo laterale */
+.calendar-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+/* Calendario principale */
+.calendar-main {
+    min-width: 0;
+}
+
+/* Selettore giorno, settimana e mese */
+.calendar-view {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.calendar-view button {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    background-color: #EAE5F2;
+    color: #30234F;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.calendar-view .active-view {
+    background-color: var(--viola);
+    color: white;
+}
+
+/* Intestazione del mese */
+.calendar-main .calendar-header {
+    margin: 20px 0;
+}
+
+.calendar-main .calendar-header button {
+    border: none;
+    background: none;
+    color: var(--viola);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* Griglia dei giorni */
+.calendar-main .calendar-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-main .calendar-grid div {
+    min-height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modulo laterale */
+.event-form h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Campi del modulo */
+.event-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.event-form form > label {
+    color: #30234F;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.event-form input,
+.event-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #D8D2E2;
+    border-radius: 8px;
+    background-color: white;
+    font-family: Arial, sans-serif;
+    color: #343044;
+}
+
+/* Opzione promemoria */
+.reminder-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 12px 0;
+}
+
+.reminder-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--viola);
+}
+
+.reminder-option label {
+    font-size: 14px;
+    color: #343044;
+}
+
+/* Pulsante aggiungi */
+.event-form button[type="submit"] {
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    background-color: var(--viola);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.event-form button[type="submit"]:hover {
+    background-color: #604087;
+}
+
+/* Voce selezionata nella sidebar */
+.sidebar li.active {
+    background-color: #39345F;
+    color: white;
+}
+
+
+/* Collegamenti della sidebar */
+.sidebar nav a {
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+.sidebar nav a.active {
+    background-color: #39345F;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Effetto quando passi sopra una voce */
+.sidebar nav a:hover {
+    color: white;
+}
+
+/* Collegamento già visitato */
+.sidebar nav a:visited {
+    color: white;
+}
+
+
+
+/* SCHERMATA INIZIALE */
+
+.auth-container {
+    width: 420px;
+    max-width: calc(100% - 40px);
+    margin: 0 auto;
+    padding: 45px 40px;
+    box-sizing: border-box;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(15px);
+}
+
+body:has(.auth-container) {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(ellipse at 20% 20%, #593B91, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, #244D91, transparent 50%),
+        linear-gradient(135deg, #17152F, #25204B);
+
+    color: white;
+}
+
+.auth-container h1 {
+    font-size: 34px;
+    margin-bottom: 35px;
+    color: white;
+}
+
+.auth-container h2 {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.auth-container p {
+    color: #DDD8EF;
+    line-height: 1.6;
+}
+
+.welcome-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.welcome-buttons a {
+    padding: 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    background-color: var(--viola);
+    transition: 0.3s;
+}
+
+.welcome-buttons a:last-child {
+    background-color: var(--blu);
+}
+
+.welcome-buttons a:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+
+
+/* MODULI LOGIN E REGISTRAZIONE */
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.auth-container form label {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.auth-container form input,
+.auth-container form select {
+    width: 100%;
+    height: 45px;
+    box-sizing: border-box;
+    padding: 0 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #17172A;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.auth-container form input:focus,
+.auth-container form select:focus {
+    outline: none;
+    border: 2px solid #B9DDF2;
+}
+
+.auth-container form button {
+    width: 100%;
+    height: 46px;
+    margin-top: 18px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: var(--viola);
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-container form button:hover {
+    background-color: #604087;
+    transform: translateY(-2px);
+}
+
+.auth-container > p a {
+    color: #B9DDF2;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-container > p a:hover {
+    text-decoration: underline;
+}
+
+#messaggio {
+    color: #FFFFFF;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* Finestra di conferma eliminazione */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 13, 35, 0.65);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-box h2 {
+    color: #19172F;
+    margin-bottom: 12px;
+}
+
+.modal-box p {
+    color: #17172A;
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#cancel-delete {
+    background: #DCC9F2;
+    color: #19172F;
+}
+
+#confirm-delete {
+    background: #7952A5;
+    color: white;
+}
+
+/* Campo inserimento nuova attività */
+/* Campo inserimento nuova attività */
+.add-todo input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    width: 60%;
+    padding: 22px 16px;
+    font-size: 16px;
+    border: 1px solid #D8D2E2;
+    border-radius: 9px;
+    box-sizing: border-box;
+}
+
+
+/* CALENDARIO NELLA HOME */
+
+.home-calendar-day {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 38px;
+    border-radius: 8px;
+    cursor: default;
+}
+
+.home-calendar-day.selected-day {
+    background: #7952A5;
+    color: white;
+    font-weight: bold;
+}
+
+.home-calendar-day.has-event:not(.selected-day)::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #7952A5;
+}
+
+.home-calendar-day.selected-day.has-event::after {
+    background: white;
+}
+
+#home-prev-month,
+#home-next-month {
+    border: none;
+    background: transparent;
+    color: #7952A5;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.sidebar-slogan {
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.4;
+    color: #DCC9F2;
+    margin: 8px 0 24px;
+}
+
+
+/* ============================= */
+/* CENTRO NOTIFICHE */
+/* ============================= */
+
+.notifications-container {
+    position: fixed;
+    top: 24px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.notification-bell {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 16px;
+    background: #e8ddff;
+    color: #7952A5;
+    font-size: 25px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.notification-bell:hover {
+    background: #dcc9f2;
+    transform: translateY(-2px);
+}
+
+.notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #7952A5;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-count[hidden] {
+    display: none;
+}
+
+.notifications-panel {
+    display: none;
+    position: absolute;
+    top: 62px;
+    right: 0;
+    width: 390px;
+    max-width: calc(100vw - 30px);
+    background: white;
+    border: 1px solid #e8e0f2;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(35, 25, 60, 0.16);
+    overflow: hidden;
+}
+
+.notifications-panel.show {
+    display: block;
+}
+
+.notifications-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    border-bottom: 1px solid #eee8f5;
+}
+
+.notifications-header h2 {
+    margin: 0;
+    color: #19172F;
+    font-size: 19px;
+}
+
+.mark-all-read {
+    border: none;
+    background: none;
+    color: #7952A5;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.mark-all-read:hover {
+    text-decoration: underline;
+}
+
+.notification-list {
+    max-height: 390px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    border: none;
+    border-bottom: 1px solid #f0ebf5;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.notification-item:hover {
+    background: #f8f5fc;
+}
+
+.notification-item.unread {
+    background: #f3edff;
+}
+
+.notification-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #e7dcfa;
+    color: #7952A5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.notification-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.notification-message {
+    color: #19172F;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.notification-time {
+    color: #858092;
+    font-size: 12px;
+}
+
+.notification-dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4267A9;
+}
+
+.notifications-empty {
+    padding: 25px 15px;
+    color: #858092;
+    text-align: center;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .notifications-container {
+        top: 15px;
+        right: 15px;
+    }
+
+    .notifications-panel {
+        width: min(390px, calc(100vw - 30px));
+    }
+}
+
+/* Griglia dei metodi di studio */
+.study-methods-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+/* Riquadri dei metodi */
+.study-method-card {
+    background-color: #DCC9F2;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Titoli */
+.study-method-card h3 {
+    text-align: center;
+    color: #7952A5;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Descrizioni */
+.study-method-card p {
+    line-height: 1.7;
+    color: #17172A;
+}
+
+/* Schermi piccoli */
+@media (max-width: 768px) {
+    .study-methods-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.wellbeing-trackers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.wellbeing-card {
+    background: #F1EBFA;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+.wellbeing-card h3 {
+    color: var(--sidebar);
+    margin: 0 0 8px;
+}
+
+.mood-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mood-options button {
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: white;
+    padding: 6px 9px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.wellbeing-card label {
+    display: block;
+    margin: 6px 0;
+}
+
+.wellbeing-summary {
+    background: #E8F2FA;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+.wellbeing-summary h3 {
+    color: var(--sidebar);
+    margin: 0 0 8px;
+}
+
+.self-care {
+    color: #17172A;
+}
+
+.self-care h3 {
+    color: #19172F;
+}
+
+.self-care p {
+    color: #17172A;
+}
+
+
+/* ============================= */
+/* LANDING PAGE - LEARNSPACE */
+/* ============================= */
+
+body:has(.landing-main) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 15% 15%, #593B91, transparent 50%),
+        radial-gradient(ellipse at 85% 85%, #244D91, transparent 50%),
+        linear-gradient(135deg, #17152F, #25204B);
+
+    color: #FFFFFF;
+}
+
+/* Onde decorative sullo sfondo */
+body:has(.landing-main)::before {
+    content: "";
+    position: absolute;
+    left: -10%;
+    bottom: -180px;
+    width: 120%;
+    height: 330px;
+    background: rgba(121, 82, 165, 0.35);
+    border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+    transform: rotate(-3deg);
+    z-index: 0;
+}
+
+body:has(.landing-main)::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    bottom: -230px;
+    width: 120%;
+    height: 300px;
+    background: rgba(66, 103, 169, 0.45);
+    border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+    transform: rotate(3deg);
+    z-index: 0;
+}
+
+/* Intestazione */
+.landing-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    padding: 28px 7%;
+}
+
+/* Logo */
+.landing-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.landing-header .logo svg {
+    width: 42px;
+    height: 42px;
+    fill: #FFFFFF;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Area centrale */
+.landing-main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px 100px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* Contenuto principale */
+.landing-main .hero {
+    width: 100%;
+    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Icona centrale */
+.landing-main .hero-icon {
+    width: 95px;
+    height: 80px;
+    margin-bottom: 12px;
+}
+
+.landing-main .hero-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: #DCC9F2;
+    stroke: #DCC9F2;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Titolo */
+.landing-main .hero h1 {
+    margin: 0 0 22px;
+    color: #FFFFFF;
+    font-size: 52px;
+    font-weight: bold;
+}
+
+/* Sottotitolo */
+.landing-main .hero h2 {
+    margin: 0 0 18px;
+    color: #C5A3E8;
+    font-size: 30px;
+    line-height: 1.35;
+}
+
+/* Descrizione */
+.landing-main .hero p {
+    margin: 0 0 32px;
+    color: #C9B9E0;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* Pulsante Inizia ora */
+.landing-main .start-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 190px;
+    padding: 16px 30px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background-color: #7952A5;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.landing-main .start-button:hover {
+    background-color: #604087;
+    transform: translateY(-3px);
+}
+
+/* Adattamento per smartphone */
+@media (max-width: 600px) {
+    .landing-header {
+        padding: 22px 6%;
+    }
+
+    .landing-header .logo {
+        font-size: 22px;
+    }
+
+    .landing-main {
+        padding: 20px 18px 100px;
+    }
+
+    .landing-main .hero h1 {
+        font-size: 40px;
+    }
+
+    .landing-main .hero h2 {
+        font-size: 23px;
+    }
+
+    .landing-main .hero p {
+        font-size: 15px;
+    }
+
+    body:has(.landing-main)::before {
+        bottom: -220px;
+    }
+
+    body:has(.landing-main)::after {
+        bottom: -260px;
+    }
+}
+
+
+/*per pulsante che riporta a landing page*/
+.back-arrow {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    color: #f1f0f3;
+    font-size: 32px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-arrow:hover {
+    color: #604087;
+}
+
+
+/*modifica dei pulsanti e allontanamento di essi*/
+/* Spaziatura attività e materie */
+.todo-item span,
+.subject-item span {
+    margin-right: 12px;
+}
+
+
+/*separatore tra le materie e le attività to-do*/
+/* Separatore tra le materie */
+/* Separazione e disposizione delle materie */
+.subject-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 16px 0;
+    column-gap: 0;
+}
+
+/* Spazio tra il nome e Modifica */
+.subject-item span {
+    margin-right: 15px;
+}
+
+/* Separatore tra le materie */
+.subject-item:not(:last-child) {
+    border-bottom: 1px solid #DCC9F2;
+    margin-bottom: 10px;
+}
+
+/* Separatore tra le attività */
+.todo-item:not(:last-child) {
+    border-bottom: 1px solid #DCC9F2;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+
