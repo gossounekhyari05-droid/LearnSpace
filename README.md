@@ -77,6 +77,7 @@ LearnSpace/
 │   ├── risorse.html
 │   ├── settings.html
 │   ├── settings.js
+│   ├── sidebar.js
 │   ├── style.css
 │   ├── todo.html
 │   ├── todo.js
