@@ -179,27 +179,6 @@ Before running LearnSpace, make sure you have installed:
    http://127.0.0.1:5000
    ```
 
-## Real-Time Notifications (SSE)
-
-LearnSpace implements a real-time notification system using **Server-Sent Events (SSE)**.
-
-SSE is a web technology that allows the server to send updates to the browser through a persistent HTTP connection. Unlike traditional polling, where the browser periodically sends requests to check for updates, SSE keeps the connection open so the server can send events to the client.
-
-### How It Works
-
-1. **Notification Creation:** When certain actions are performed, the backend creates and stores a notification in the SQLite database.
-2. **Event Detection:** The backend periodically checks the database every 2 seconds for new notifications.
-3. **Event Transmission:** When a new notification is detected, the server sends it to the browser through the SSE connection.
-4. **Frontend Update:** JavaScript receives the event through the `EventSource` API and dynamically updates the notification list without reloading the page.
-
-### Key Benefits
-
-- Notification updates without repeated polling requests from the browser.
-- Persistent notifications stored in the database.
-- Notifications associated with individual users.
-- Automatic reconnection supported by the browser's `EventSource` API.
-
-
 ## Project Presentation
 
 The project presentation is available here:
