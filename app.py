@@ -32,7 +32,7 @@ db.init_app(app)
 migrate = Migrate(app, db)
 
 
-# CREARE UNA NOTIFICA
+
 def crea_notifica(user_id, message, notification_type):
     notifica = Notification(
         user_id=user_id,
@@ -43,7 +43,7 @@ def crea_notifica(user_id, message, notification_type):
     db.session.add(notifica)
 
 
-# VERIFICA AUTENTICAZIONE
+
 @app.before_request
 def verifica_login():
     pagine_protette = [
@@ -72,7 +72,7 @@ def verifica_login():
             return jsonify({"errore": "Devi effettuare il login"}), 401
 
 
-# SCHERMATA INIZIALE
+
 @app.route("/")
 def home():
     return send_from_directory("../frontend", "landing.html")
@@ -86,7 +86,7 @@ def test_api():
     })
 
 
-# REGISTRAZIONE UTENTE
+
 @app.route("/api/register", methods=["POST"])
 def register():
     data = request.get_json() or {}
@@ -125,7 +125,7 @@ def register():
     }), 201
 
 
-# LOGIN UTENTE
+
 @app.route("/api/login", methods=["POST"])
 def login():
     data = request.get_json() or {}
@@ -149,7 +149,7 @@ def login():
     }), 200
 
 
-# LOGOUT UTENTE
+
 @app.route("/api/logout", methods=["POST"])
 def logout():
     session.clear()
@@ -158,7 +158,7 @@ def logout():
         "messaggio": "Logout effettuato!"
     }), 200
 
-# VISUALIZZARE I DATI DEL PROFILO
+
 @app.route("/api/account", methods=["GET"])
 def get_account():
     user = db.session.get(User, session["user_id"])
@@ -172,7 +172,7 @@ def get_account():
     }), 200
 
 
-# MODIFICARE LA PASSWORD
+
 @app.route("/api/account/password", methods=["PUT"])
 def update_password():
     data = request.get_json() or {}
@@ -206,7 +206,7 @@ def update_password():
     }), 200
 
 
-# VISUALIZZARE LE MATERIE
+
 @app.route("/api/subjects", methods=["GET"])
 def get_subjects():
     subjects = Subject.query.filter_by(
@@ -223,7 +223,7 @@ def get_subjects():
     ]), 200
 
 
-# AGGIUNGERE UNA MATERIA
+
 @app.route("/api/subjects", methods=["POST"])
 def add_subject():
     data = request.get_json() or {}
@@ -265,7 +265,7 @@ def add_subject():
     }), 201
 
 
-# MODIFICARE UNA MATERIA
+
 @app.route("/api/subjects/<int:subject_id>", methods=["PUT"])
 def update_subject(subject_id):
     subject = Subject.query.filter_by(
@@ -313,7 +313,7 @@ def update_subject(subject_id):
     }), 200
 
 
-# ELIMINARE UNA MATERIA
+
 @app.route("/api/subjects/<int:subject_id>", methods=["DELETE"])
 def delete_subject(subject_id):
     subject = Subject.query.filter_by(
@@ -338,7 +338,7 @@ def delete_subject(subject_id):
     }), 200
 
 
-# VISUALIZZARE GLI IMPEGNI DEL CALENDARIO
+
 @app.route("/api/calendar", methods=["GET"])
 def get_calendar_events():
     events = CalendarEvent.query.filter_by(
@@ -359,7 +359,7 @@ def get_calendar_events():
     ]), 200
 
 
-# AGGIUNGERE UN IMPEGNO
+
 @app.route("/api/calendar", methods=["POST"])
 def add_calendar_event():
     data = request.get_json() or {}
@@ -416,7 +416,7 @@ def add_calendar_event():
     }), 201
 
 
-# MODIFICARE UN IMPEGNO
+
 @app.route("/api/calendar/<int:event_id>", methods=["PUT"])
 def update_calendar_event(event_id):
     event = CalendarEvent.query.filter_by(
@@ -470,7 +470,7 @@ def update_calendar_event(event_id):
     return jsonify({"messaggio": "Impegno modificato!"}), 200
 
 
-# ELIMINARE UN IMPEGNO
+
 @app.route("/api/calendar/<int:event_id>", methods=["DELETE"])
 def delete_calendar_event(event_id):
     event = CalendarEvent.query.filter_by(
@@ -495,7 +495,7 @@ def delete_calendar_event(event_id):
     }), 200
 
 
-# VISUALIZZARE LE ATTIVITA'
+
 @app.route("/api/tasks", methods=["GET"])
 def get_tasks():
     selected_date = request.args.get("date")
@@ -527,7 +527,7 @@ def get_tasks():
     ]), 200
 
 
-# AGGIUNGERE UN'ATTIVITA'
+
 @app.route("/api/tasks", methods=["POST"])
 def add_task():
     data = request.get_json() or {}
@@ -580,7 +580,7 @@ def add_task():
     }), 201
 
 
-# MODIFICARE UN'ATTIVITA'
+
 @app.route("/api/tasks/<int:task_id>", methods=["PUT"])
 def update_task(task_id):
     task = Task.query.filter_by(
@@ -641,7 +641,7 @@ def update_task(task_id):
     return jsonify({"messaggio": "Attività modificata!"}), 200
 
 
-# ELIMINARE UN'ATTIVITA'
+
 @app.route("/api/tasks/<int:task_id>", methods=["DELETE"])
 def delete_task(task_id):
     task = Task.query.filter_by(
@@ -664,7 +664,7 @@ def delete_task(task_id):
     return jsonify({"messaggio": "Attività eliminata!"}), 200
 
 
-# VISUALIZZARE LE NOTIFICHE
+
 @app.route("/api/notifications", methods=["GET"])
 def get_notifications():
     user_id = session["user_id"]
@@ -693,7 +693,7 @@ def get_notifications():
     }), 200
 
 
-# SEGNARE UNA NOTIFICA COME LETTA
+
 @app.route("/api/notifications/<int:notification_id>/read", methods=["POST"])
 def mark_notification_read(notification_id):
     notification = Notification.query.filter_by(
@@ -710,7 +710,7 @@ def mark_notification_read(notification_id):
     return jsonify({"messaggio": "Notifica segnata come letta"}), 200
 
 
-# SEGNARE TUTTE LE NOTIFICHE COME LETTE
+
 @app.route("/api/notifications/read-all", methods=["POST"])
 def mark_all_notifications_read():
     Notification.query.filter_by(
@@ -723,7 +723,7 @@ def mark_all_notifications_read():
     return jsonify({"messaggio": "Tutte le notifiche sono state lette"}), 200
 
 
-# AGGIORNAMENTI IN TEMPO REALE CON SSE
+
 @app.route("/api/notifications/stream")
 def notifications_stream():
     user_id = session["user_id"]
@@ -780,11 +780,9 @@ def notifications_stream():
         }
     )
 
-# ==========================================
-# BENESSERE GIORNALIERO
-# ==========================================
 
-# VISUALIZZARE I DATI DI OGGI
+
+
 @app.route("/api/wellbeing", methods=["GET"])
 def get_wellbeing():
     today = date.today()
@@ -816,7 +814,7 @@ def get_wellbeing():
     }), 200
 
 
-# SALVARE I DATI DI OGGI
+
 @app.route("/api/wellbeing", methods=["PUT"])
 def save_wellbeing():
     data = request.get_json() or {}
