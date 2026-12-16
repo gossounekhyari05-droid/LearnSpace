@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSpace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+    fetch("/api/test")
+        .then(response => response.json())
+        .then(data => {
+            console.log(data.messaggio);
+        });
+</script>
+
+<body>
+<div class="container">
+
+    <button
+        type="button"
+        class="sidebar-toggle"
+        id="sidebar-toggle"
+        aria-label="Apri o chiudi il menu"
+        aria-expanded="true"
+    >
+        ☰
+    </button>
+
+    <aside class="sidebar">
+        <h2>🎓 LearnSpace</h2>
+        <p class="sidebar-slogan">Dai ordine alle idee, spazio ai tuoi obiettivi.</p>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">🏠 Home</a></li>
+                <li><a href="calendario.html">📅 Calendario</a></li>
+                <li><a href="todo.html">☑️ To-do list</a></li>
+                <li><a href="materie.html">📚 Materie</a></li>
+                <li><a href="risorse.html">📖 Risorse</a></li>
+                <li><a href="benessere.html">♡ Benessere</a></li>
+                <li><a href="settings.html">⚙️ Impostazioni</a></li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+<div class="notifications-container">
+
+    <button
+        type="button"
+        class="notification-bell"
+        id="notification-bell"
+        aria-label="Apri notifiche"
+        aria-expanded="false"
+    >
+        🔔
+        <span
+            class="notification-count"
+            id="notification-count"
+            hidden
+        >0</span>
+    </button>
+
+    <div class="notifications-panel" id="notification-panel">
+
+        <div class="notifications-header">
+            <h2>🔔 Notifiche</h2>
+
+            <button
+                type="button"
+                class="mark-all-read"
+                id="mark-all-read"
+            >
+                Segna tutte come lette
+            </button>
+        </div>
+
+        <div
+            class="notification-list"
+            id="notification-list"
+        >
+            <p class="notifications-empty">Caricamento...</p>
+        </div>
+
+    </div>
+
+</div>
+
+        <header class="welcome">
+            <h1>Benvenuto/a su LearnSpace!</h1>
+            <p>Organizza il tuo studio e prenditi cura di te.</p>
+        </header>
+
+        <!-- Riquadri riepilogativi -->
+        <section class="summary-cards">
+
+            <div class="card">
+                <h3>Prossimi esami / verifiche</h3>
+                <p class="card-number" id="prossimi-impegni">0</p>
+                <p>Impegni in programma</p>
+            </div>
+
+            <div class="card">
+                <h3>Attività di oggi</h3>
+                <p class="card-number" id="attivita-oggi">0/0</p>
+                <p>Attività completate</p>
+            </div>
+
+            <div class="card">
+                <h3>I tuoi progressi</h3>
+
+                <div class="progress-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="progress-background"
+                                cx="50" cy="50" r="42"></circle>
+
+                        <circle class="progress-value"
+                                id="progress-value"
+                                cx="50" cy="50" r="42"></circle>
+                    </svg>
+
+                    <span id="progress-percentage">0%</span>
+                </div>
+
+                <p>Attività completate</p>
+            </div>
+
+            <div class="card">
+                <h3>🌷 Un pensiero per te</h3>
+                <p id="pensiero-testo"></p>
+                <p id="pensiero-autore"></p>
+            </div>
+
+        </section>
+
+        <!-- Calendario e To-do list -->
+        <section class="main-panels">
+
+            <!-- CALENDARIO DINAMICO -->
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>📅 Calendario</h2>
+                    <a href="calendario.html">Vedi tutto →</a>
+                </div>
+
+                <div class="calendar-header">
+                    <button type="button" id="home-prev-month">‹</button>
+                    <h3 id="home-calendar-title"></h3>
+                    <button type="button" id="home-next-month">›</button>
+                </div>
+
+                <div class="calendar-grid" id="home-calendar-grid">
+
+                    <div class="weekday">Lun</div>
+                    <div class="weekday">Mar</div>
+                    <div class="weekday">Mer</div>
+                    <div class="weekday">Gio</div>
+                    <div class="weekday">Ven</div>
+                    <div class="weekday">Sab</div>
+                    <div class="weekday">Dom</div>
+
+                </div>
+
+            </div>
+
+            <!-- TO-DO LIST -->
+            <div class="panel">
+
+    <div class="panel-header">
+        <h2>☑️ To-do list</h2>
+        <a href="todo.html">Vedi tutto →</a>
+    </div>
+
+    <div class="todo-list" id="home-todo-list">
+        <p>Caricamento delle attività...</p>
+    </div>
+
+</div>
+
+        </section>
+
+        <!-- Accessi rapidi -->
+        <section class="quick-access">
+            <h2>Scopri LearnSpace</h2>
+
+            <div class="quick-links">
+                <a href="risorse.html">Risorse</a>
+                <a href="benessere.html">Benessere</a>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="pensiero.js"></script>
+<script src="home.js"></script>
+<script src="logout.js"></script>
+<script src="notifications.js"></script>
+<script src="sidebar.js"></script>
+</body>
+</html>
